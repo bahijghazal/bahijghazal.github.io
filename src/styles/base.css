@@ -89,6 +89,15 @@ nav div {
 .headmove {
   inset: 0;
 }
+/* A long press on a phone would otherwise lift out one layer of the character, or the photo. */
+.char,
+.char *,
+.me img {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .char img {
   position: absolute;
   display: block;
