@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 400" role="img" aria-label="The wallet and the exchange rates, built by teammates, feed the cash transfer that Bahij built, with beneficiaries, refunds, agent payout, commission, support requests and emails.">
+<line x1="95" y1="46" x2="95" y2="70" class="m"/>
+<line x1="95" y1="70" x2="230" y2="70" class="m"/>
+<line x1="230" y1="70" x2="230" y2="96" class="m"/>
+<line x1="365" y1="46" x2="365" y2="70" class="m"/>
+<line x1="365" y1="70" x2="230" y2="70" class="m"/>
+<line x1="230" y1="140" x2="230" y2="190" class="m"/>
+<line x1="72" y1="190" x2="72" y2="165" class="m"/>
+<line x1="72" y1="165" x2="388" y2="165" class="m"/>
+<line x1="388" y1="165" x2="388" y2="190" class="m"/>
+<line x1="230" y1="234" x2="230" y2="284" class="m"/>
+<line x1="388" y1="234" x2="388" y2="284" class="m"/>
+<rect x="10" y="2" width="170" height="44"/>
+<text x="95.0" y="29.5">Wallets</text>
+<rect x="280" y="2" width="170" height="44"/>
+<text x="365.0" y="29.5">Exchange rates</text>
+<rect class="m" x="145" y="96" width="170" height="44"/>
+<text class="m" x="230.0" y="123.5">Cash transfer</text>
+<rect class="m" x="2" y="190" width="140" height="44"/>
+<text class="m" x="72.0" y="217.5">Beneficiaries</text>
+<rect class="m" x="160" y="190" width="140" height="44"/>
+<text class="m" x="230.0" y="217.5">Refunds</text>
+<rect class="m" x="318" y="190" width="140" height="44"/>
+<text class="m" x="388.0" y="217.5">Agent payout</text>
+<rect class="m" x="2" y="284" width="140" height="44"/>
+<text class="m" x="72.0" y="311.5">Support</text>
+<rect class="m" x="318" y="284" width="140" height="44"/>
+<text class="m" x="388.0" y="311.5">Commission</text>
+<rect class="m" x="160" y="284" width="140" height="44"/>
+<text class="m" x="230.0" y="311.5">Emails</text>
+<line x1="142" y1="306" x2="160" y2="306" class="m"/>
+<rect x="10" y="356" width="440" height="42"/>
+<text x="230.0" y="382.5">MySQL</text>
+<line x1="230" y1="328" x2="230" y2="356"/>
+<line x1="72" y1="328" x2="72" y2="356"/>
+<line x1="388" y1="328" x2="388" y2="356"/>
+</svg>

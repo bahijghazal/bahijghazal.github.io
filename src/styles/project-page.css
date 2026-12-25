@@ -1,0 +1,271 @@
+[hidden] {
+  display: none !important;
+}
+.top2 {
+  position: relative;
+  padding: 84px var(--side) calc(var(--S) + 60px);
+}
+.top2 nav {
+  margin: 0;
+  left: var(--side);
+  right: var(--side);
+}
+.name {
+  height: clamp(150px, 27vw, 430px);
+  font-size: 0;
+}
+.name svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.name text {
+  font: 400 100px 'League Gothic';
+  font-stretch: 75%;
+  fill: url(#g);
+}
+.intro,
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+}
+.intro {
+  margin-top: 44px;
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.36;
+}
+.intro .lead {
+  margin: 0;
+  font-size: clamp(25px, 2.4vw, 37px);
+  line-height: 1.28;
+}
+.intro .part {
+  font-size: 18px;
+}
+.intro p {
+  max-width: 26em;
+}
+.why {
+  margin-top: 56px;
+  padding-top: 34px;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(19px, 1.5vw, 23px);
+  line-height: 1.45;
+}
+.why p {
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.lede {
+  margin-top: 26px;
+  max-width: 32em;
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.project h2 {
+  text-wrap: balance;
+}
+.project .job h3 {
+  font-size: clamp(50px, 5.2vw, 84px);
+  margin-bottom: 22px;
+}
+.project .job {
+  align-items: start;
+}
+.project .job > div:last-child:not(.pic) {
+  padding-top: 6px;
+}
+.project .job h3:only-child {
+  margin-bottom: 0;
+}
+.draw .g {
+  fill: none;
+  stroke-dasharray: none;
+}
+.draw .d {
+  stroke-dasharray: 5 6;
+}
+.wine .draw rect:not(.m):not(.g) {
+  fill: #1d0609;
+}
+.gates {
+  list-style: none;
+  padding: 0;
+  margin: 44px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px 0;
+}
+.gates b {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  font: 400 clamp(44px, 5.6vw, 88px)/1 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.3em 0 0.26em;
+  color: #a08a87;
+}
+.gates b::before,
+.gates b::after {
+  content: '';
+  position: absolute;
+  inset: 0 7px;
+  clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+}
+.gates b::before {
+  z-index: -2;
+  background: #5a1219;
+}
+.gates b::after {
+  z-index: -1;
+  background: #dc1a26;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.gates .pass b,
+.gates .stop b {
+  color: #fff;
+}
+.gates .pass b::after,
+.gates .stop b::after {
+  transform: none;
+}
+.gates .stop b {
+  color: #a50f18;
+}
+.gates .stop b::after {
+  background: #f4efed;
+}
+.gates p {
+  padding: 16px 22px 0 12px;
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.res {
+  margin-top: 44px;
+  min-height: 6em;
+}
+.res p {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+  align-items: baseline;
+}
+.res strong {
+  font: 400 clamp(44px, 4.4vw, 70px)/1 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+}
+.res span {
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.36;
+  max-width: 25em;
+}
+.next .hi {
+  margin: 0;
+}
+.nx {
+  display: block;
+  margin-top: 10px;
+  font: 400 clamp(70px, 11.4vw, 182px)/0.9 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .top2 {
+    padding: 70px 5vw calc(var(--S) + 44px);
+  }
+  .top2 nav {
+    left: 5vw;
+    right: 5vw;
+  }
+  .name {
+    height: 44vw;
+  }
+  .intro,
+  .why,
+  .res p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .intro {
+    margin-top: 26px;
+  }
+  .why {
+    margin-top: 36px;
+    padding-top: 26px;
+  }
+  .project .job {
+    gap: 26px;
+  }
+  .project .job h3 {
+    font-size: 14vw;
+    margin-bottom: 16px;
+  }
+  .gates {
+    display: block;
+    margin-top: 26px;
+  }
+  .gates li {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .gates b {
+    font-size: 11vw;
+  }
+  .gates b::before,
+  .gates b::after {
+    inset: 0;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .gates p {
+    padding: 0;
+    font-size: 16px;
+  }
+  .res {
+    margin-top: 28px;
+    min-height: 9em;
+  }
+  .res p {
+    gap: 8px;
+  }
+  .nx {
+    font-size: 18vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gates .pass b::after,
+  .gates .stop b::after {
+    transition: transform 0.34s calc(var(--i) * 0.3s) linear;
+  }
+  .gates .pass b,
+  .gates .stop b {
+    transition: color 0.2s calc(var(--i) * 0.3s + 0.12s);
+  }
+  .res p {
+    animation: say 0.45s calc(var(--n) * 0.3s) both cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes say {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .nx {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nx:hover,
+  .nx:focus-visible {
+    transform: translateX(18px);
+  }
+}

@@ -1,0 +1,42 @@
+---
+// Lettering stretched to fill its box. Line widths are measured once
+// (League Gothic, 100px, 75% wide), so the size is right without JavaScript.
+const widths: Record<string, number> = {
+  PORTFOLIO: 195.2,
+  CLINILINK: 177.4,
+  'FLEET MANAGEMENT': 366.697,
+  PLATFORM: 189.199,
+  FLEET: 106.499,
+  MANAGEMENT: 249.398,
+  LEBANON: 165.6,
+  'EMERGENCY APP': 298.798,
+  EMERGENCY: 212.799,
+  APP: 75.201,
+  ASSISTED: 177.999,
+  'ASSEMBLY STATION': 352.397,
+  ASSEMBLY: 194.901,
+  STATION: 146.701,
+  EXCHAIN: 155.05,
+  'NOT FOUND': 199,
+};
+
+interface Props {
+  lines: string[];
+  class?: string;
+}
+
+const { lines, class: className } = Astro.props;
+const width = Math.max(
+  ...lines.map((line) => {
+    if (!(line in widths)) throw new Error(`Title: no width measured for "${line}"`);
+    return widths[line];
+  }),
+);
+const viewBox = `1 -76 ${width - 2} ${78 + 82 * (lines.length - 1)}`;
+---
+
+<svg class={className} viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
+  {lines.map((line, i) => (
+    <text y={i * 82}>{line}</text>
+  ))}
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 330" role="img" aria-label="The fleet service and the trip service each have a PostgreSQL database and exchange events through RabbitMQ. Keycloak decides who may do what. The trip service streams positions through SignalR to people following a trip.">
+<line x1="230" y1="46" x2="230" y2="66" class="m"/>
+<line x1="95" y1="96" x2="95" y2="66" class="m"/>
+<line x1="95" y1="66" x2="365" y2="66" class="m"/>
+<line x1="365" y1="66" x2="365" y2="96" class="m"/>
+<line x1="95" y1="140" x2="95" y2="284" class="m"/>
+<line x1="150" y1="140" x2="150" y2="190" class="m"/>
+<line x1="310" y1="190" x2="310" y2="140" class="m"/>
+<line x1="385" y1="140" x2="385" y2="284" class="m"/>
+<rect x="145" y="2" width="170" height="44"/>
+<text x="230.0" y="29.5">Keycloak</text>
+<rect class="m" x="10" y="96" width="170" height="44"/>
+<text class="m" x="95.0" y="123.5">Fleet service</text>
+<rect class="m" x="280" y="96" width="170" height="44"/>
+<text class="m" x="365.0" y="123.5">Trip service</text>
+<rect x="125" y="190" width="210" height="44"/>
+<text x="230.0" y="217.5">RabbitMQ events</text>
+<rect x="2" y="284" width="140" height="44"/>
+<text x="72.0" y="311.5">PostgreSQL</text>
+<rect x="160" y="284" width="140" height="44"/>
+<text x="230.0" y="311.5">PostgreSQL</text>
+<rect class="m" x="318" y="284" width="140" height="44"/>
+<text class="m" x="388.0" y="311.5">Live positions</text>
+<line x1="350" y1="140" x2="350" y2="262" class="m"/>
+<line x1="350" y1="262" x2="230" y2="262" class="m"/>
+<line x1="230" y1="262" x2="230" y2="284" class="m"/>
+</svg>

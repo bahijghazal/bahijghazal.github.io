@@ -1,0 +1,92 @@
+---
+import Title from '@/components/Title.astro';
+import { site } from '@/data/site';
+import body from '@/assets/character/body.webp';
+import handLeft from '@/assets/character/hand-left.webp';
+import handRight from '@/assets/character/hand-right.webp';
+import eyeWhites from '@/assets/character/eye-whites.webp';
+import irisLeft from '@/assets/character/iris-left.webp';
+import irisRight from '@/assets/character/iris-right.webp';
+import head from '@/assets/character/head.webp';
+import eyelids from '@/assets/character/eyelids.webp';
+---
+
+<header id="top" class="hero">
+  <nav aria-label="Main">
+    <a class="k" href="#top">
+      Bahij Ghazal
+    </a>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="k" href={site.github} target="_blank" rel="noopener">
+        GitHub
+      </a>
+    </div>
+  </nav>
+  <div class="word" aria-hidden="true">
+    <Title lines={['PORTFOLIO']} />
+  </div>
+  <div class="char" role="img" aria-label="3D animated character of Bahij, smiling and typing on a laptop">
+    <img class="full chest" src={body.src} alt="" />
+    <div class="hand hL" style="left:23.768%;top:73.662%;width:23.063%;height:10.141%">
+      <img src={handLeft.src} alt="" />
+    </div>
+    <div class="hand hR" style="left:53.169%;top:73.662%;width:25.176%;height:10.141%">
+      <img src={handRight.src} alt="" />
+    </div>
+    <svg class="logo" viewBox="0 0 100 60" aria-hidden="true">
+      <text x="50" y="52" text-anchor="middle">
+        BG
+      </text>
+    </svg>
+    <div class="headbox">
+      <div class="breathe">
+        <div class="headmove">
+          <img src={eyeWhites.src} alt="" style="left:32.570%;top:30.282%;width:34.331%;height:6.056%" />
+          <img
+            class="iris"
+            src={irisLeft.src}
+            alt=""
+            style="left:36.884%;top:31.268%;width:5.722%;height:4.577%"
+          />
+          <img
+            class="iris"
+            src={irisRight.src}
+            alt=""
+            style="left:56.250%;top:31.268%;width:5.722%;height:4.577%"
+          />
+          <img class="full" src={head.src} alt="" />
+          <img
+            class="lids"
+            src={eyelids.src}
+            alt=""
+            style="left:30.810%;top:29.225%;width:37.852%;height:8.803%"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fade"></div>
+  <div class="copy">
+    <p class="hi">Hello, I'm</p>
+    <h1>
+      <span>Bahij</span>
+      <span>Ghazal</span>
+    </h1>
+    <p class="role">{site.role}</p>
+    <p class="focus">{site.focus}</p>
+    <p class="links go">
+      <a href="#projects">View projects</a>
+      <a href={site.cv} download>
+        Download CV
+      </a>
+    </p>
+  </div>
+</header>
+
+<script>
+  import '@/scripts/character';
+</script>

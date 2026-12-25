@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 330" role="img" aria-label="Bahij built the SOS screens, the live map, accounts and the home page. Teammates built reports, nearby hospitals, notifications and the admin dashboard. All of them use Firebase. The live map also uses Google Maps.">
+<line x1="165" y1="24" x2="230" y2="24" class="m"/>
+<rect class="m" x="2" y="2" width="163" height="44"/>
+<text class="m" x="83.5" y="29.5">SOS screens</text>
+<line x1="165" y1="86" x2="230" y2="86" class="m"/>
+<rect class="m" x="2" y="64" width="163" height="44"/>
+<text class="m" x="83.5" y="91.5">Live map</text>
+<line x1="165" y1="148" x2="230" y2="148" class="m"/>
+<rect class="m" x="2" y="126" width="163" height="44"/>
+<text class="m" x="83.5" y="153.5">Accounts</text>
+<line x1="165" y1="210" x2="230" y2="210" class="m"/>
+<rect class="m" x="2" y="188" width="163" height="44"/>
+<text class="m" x="83.5" y="215.5">Home page</text>
+<line x1="295" y1="24" x2="230" y2="24"/>
+<rect x="295" y="2" width="163" height="44"/>
+<text x="376.5" y="29.5">Reports</text>
+<line x1="295" y1="86" x2="230" y2="86"/>
+<rect x="295" y="64" width="163" height="44"/>
+<text x="376.5" y="91.5">Hospitals</text>
+<line x1="295" y1="148" x2="230" y2="148"/>
+<rect x="295" y="126" width="163" height="44"/>
+<text x="376.5" y="153.5">Notifications</text>
+<line x1="295" y1="210" x2="230" y2="210"/>
+<rect x="295" y="188" width="163" height="44"/>
+<text x="376.5" y="215.5">Admin dashboard</text>
+<line x1="230" y1="24" x2="230" y2="284" class="m"/>
+<rect x="145" y="284" width="170" height="44"/>
+<text x="230.0" y="311.5">Firebase</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 300" role="img" aria-label="Creating an account: create it switched off in Keycloak, give it one role, switch it on, then save it in our database. If a step fails, the Keycloak account is deleted.">
+<line x1="95" y1="46" x2="95" y2="84" class="m"/>
+<line x1="95" y1="128" x2="95" y2="166" class="m"/>
+<line x1="95" y1="210" x2="95" y2="248" class="m"/>
+<line x1="180" y1="106" x2="345" y2="106" class="d"/>
+<line x1="180" y1="188" x2="345" y2="188" class="d"/>
+<line x1="180" y1="270" x2="345" y2="270" class="d"/>
+<line x1="345" y1="270" x2="345" y2="46" class="d"/>
+<rect class="m" x="10" y="2" width="170" height="44"/>
+<text class="m" x="95.0" y="29.5">Create, switched off</text>
+<rect class="m" x="10" y="84" width="170" height="44"/>
+<text class="m" x="95.0" y="111.5">Give one role</text>
+<rect class="m" x="10" y="166" width="170" height="44"/>
+<text class="m" x="95.0" y="193.5">Switch on</text>
+<rect class="m" x="10" y="248" width="170" height="44"/>
+<text class="m" x="95.0" y="275.5">Save in our database</text>
+<rect x="262" y="2" width="166" height="44"/>
+<text x="345.0" y="29.5">Delete it again</text>
+<text x="263" y="294">If a step fails</text>
+</svg>

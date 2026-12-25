@@ -1,0 +1,101 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import ClinilinkDrawing from '@/diagrams/clinilink.svg';
+import FleetDrawing from '@/diagrams/fleet.svg';
+import EmergencyDrawing from '@/diagrams/emergency.svg';
+import AssemblyDrawing from '@/diagrams/assembly.svg';
+import ExchainDrawing from '@/diagrams/exchain.svg';
+---
+
+<section id="projects" class="work cut up" tabindex="-1">
+  <i class="edge" aria-hidden="true"></i>
+  <header>
+    <h2>Projects</h2>
+    <p class="key">
+      <i></i>Red marks the parts I built. The rest is ready-made tools or my teammates' work.
+    </p>
+  </header>
+  <ProjectCard
+    big
+    title="CliniLink"
+    href="/projects/clinilink/"
+    code={[{ name: 'Code', href: 'https://github.com/abdelhaqelamraoui/CliniLink' }]}
+    stack="Python, FastAPI, PostgreSQL, RabbitMQ, Keycloak, Next.js"
+  >
+    <Fragment slot="what">
+      A platform for clinics to manage appointments, doctors’ availability, waiting queues and medical
+      records.
+    </Fragment>
+    <Fragment slot="part">
+      In a team of five, I built the login service, most of the API gateway, the login screens and the account
+      pages.
+    </Fragment>
+    <ClinilinkDrawing />
+  </ProjectCard>
+  <ProjectCard
+    big
+    title="Fleet Management Platform"
+    href="/projects/fleet/"
+    code={[{ name: 'Code', href: 'https://github.com/bahijghazal/FleetManagementPlatform' }]}
+    stack="C#, ASP.NET Core, PostgreSQL, RabbitMQ, SignalR, Keycloak"
+  >
+    <Fragment slot="what">Keeps track of vehicles, drivers and trips, with live GPS positions.</Fragment>
+    <Fragment slot="part">
+      My capstone project at Inmind Academy. Two services, each with its own database, stay in sync by sending
+      each other events.
+    </Fragment>
+    <FleetDrawing />
+  </ProjectCard>
+  <ProjectCard
+    big
+    title="Lebanon Emergency App"
+    href="/projects/emergency/"
+    stack="Flutter, Firebase, Cloud Firestore, Google Maps"
+  >
+    <Fragment slot="what">
+      A mobile app for asking for help in an emergency and following the response on a map.
+    </Fragment>
+    <Fragment slot="part">
+      In a team, I built the SOS flow, the live map, sign-up and profiles, and redesigned the home page. The
+      responder’s movement on the map is simulated.
+    </Fragment>
+    <EmergencyDrawing />
+  </ProjectCard>
+  <div class="pair">
+    <ProjectCard
+      title="Assisted Assembly Station"
+      href="/projects/assembly/"
+      stack="Capella, Arcadia, model-based systems engineering"
+    >
+      <Fragment slot="what">
+        A system model of a workstation that helps a worker with manual assembly, from the worker’s needs down
+        to the physical parts.
+      </Fragment>
+      <Fragment slot="part">
+        I built the model across all four Arcadia levels (OA, SA, LA and PA) and traced 29 requirements
+        through them.
+      </Fragment>
+      <AssemblyDrawing />
+    </ProjectCard>
+    <ProjectCard
+      title="Exchain"
+      href="/projects/exchain/"
+      code={[
+        { name: 'Backend code', href: 'https://github.com/dev-loves-code/Exchain' },
+        { name: 'Frontend code', href: 'https://github.com/dev-loves-code/Exchain-Frontend' },
+      ]}
+      stack="Laravel, MySQL, React"
+    >
+      <Fragment slot="what">
+        A web app for sending money to another wallet, to a bank account, or as cash that an agent hands over.
+      </Fragment>
+      <Fragment slot="part">
+        In a team, I built the cash transfer from end to end: currency conversion, fees, the agent’s payout
+        and their commission. I also built refunds, beneficiaries, support requests and the emails, from the
+        API to the screens.
+      </Fragment>
+      <ExchainDrawing />
+    </ProjectCard>
+  </div>
+  <p class="exp">Experiment: testing how retrieved sources affect an AI model’s answers.</p>
+</section>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 312" role="img" aria-label="Assembly station model across the four Arcadia levels: Operational Analysis, System Analysis, Logical Architecture and Physical Architecture.">
+<line x1="158" y1="46" x2="158" y2="90" class="m"/>
+<line x1="205" y1="134" x2="205" y2="178" class="m"/>
+<line x1="252" y1="222" x2="252" y2="266" class="m"/>
+<circle class="dot" cx="158" cy="46" r="4.5" style="--x:0px;--y:44px"/>
+<circle class="dot" cx="205" cy="134" r="4.5" style="--x:0px;--y:44px"/>
+<circle class="dot" cx="252" cy="222" r="4.5" style="--x:0px;--y:44px"/>
+<rect class="m" x="5.0" y="2" width="260" height="44"/>
+<text class="m" x="135" y="29.5">OA: Operational Analysis</text>
+<rect class="m" x="52.0" y="90" width="260" height="44"/>
+<text class="m" x="182" y="117.5">SA: System Analysis</text>
+<rect class="m" x="99.0" y="178" width="260" height="44"/>
+<text class="m" x="229" y="205.5">LA: Logical Architecture</text>
+<rect class="m" x="146.0" y="266" width="260" height="44"/>
+<text class="m" x="276" y="293.5">PA: Physical Architecture</text>
+</svg>

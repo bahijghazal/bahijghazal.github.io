@@ -1,0 +1,57 @@
+---
+import '@/styles/index.css';
+import leagueGothic from '@/assets/fonts/league-gothic.woff2?url';
+import sofiaSans from '@/assets/fonts/sofia-sans-400.woff2?url';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/social.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#070404" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" href={leagueGothic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sofiaSans} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d9141f"></stop>
+          <stop offset=".55" stop-color="#9d0f17"></stop>
+          <stop offset="1" stop-color="#1d0405"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <slot />
+    <script>
+      import '@/scripts/reveal';
+    </script>
+  </body>
+</html>

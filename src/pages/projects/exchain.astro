@@ -1,0 +1,173 @@
+---
+import Project from '@/layouts/Project.astro';
+import Section from '@/components/Section.astro';
+import ExchainCounterDrawing from '@/diagrams/exchain-counter.svg';
+import ExchainRefundsDrawing from '@/diagrams/exchain-refunds.svg';
+import ExchainSystemDrawing from '@/diagrams/exchain-system.svg';
+---
+
+<Project
+  name="Exchain"
+  description="A web app for sending money to another wallet, to a bank account, or as cash that an agent hands over."
+  wide={['EXCHAIN']}
+  next={{ name: 'CliniLink', href: '/projects/clinilink/' }}
+>
+  <Fragment slot="intro">
+    <div class="intro">
+      <p class="lead">
+        A web app for sending money to another wallet, to a bank account, or as cash that an agent hands over.
+      </p>
+      <div>
+        <p>
+          I built the cash transfer from end to end, with refunds, beneficiaries, support requests and the
+          emails, from the API to the screens.
+        </p>
+        <p class="part">Team project at Antonine University, November to December 2025.</p>
+        <p class="links">
+          <a href="https://github.com/dev-loves-code/Exchain" target="_blank" rel="noopener">
+            Backend code
+          </a>
+          <a href="https://github.com/dev-loves-code/Exchain-Frontend" target="_blank" rel="noopener">
+            Frontend code
+          </a>
+        </p>
+      </div>
+    </div>
+    <div class="why">
+      <p>
+        The person who receives the money may have no account and no bank. They have an email address and a
+        code to show at the counter.
+      </p>
+      <p>
+        That means three people have to trust the same number: the one who sends, the one who receives, and
+        the agent who opens the drawer.
+      </p>
+    </div>
+  </Fragment>
+
+  <Section title="Follow the money" slant="down" wine>
+    <p class="lede">Choose an amount and who pays the fee. The three numbers always have to agree.</p>
+    <div class="cash">
+      <div class="groups amt" role="group" aria-label="Amount to send">
+        <button type="button" aria-pressed="false">
+          $50
+        </button>
+        <button type="button" aria-pressed="true">
+          $100
+        </button>
+        <button type="button" aria-pressed="false">
+          $250
+        </button>
+      </div>
+      <div class="groups payer" role="group" aria-label="Who pays the fee">
+        <button type="button" aria-pressed="true">
+          Sender pays the fee
+        </button>
+        <button type="button" aria-pressed="false">
+          Receiver pays the fee
+        </button>
+      </div>
+      <ol class="gates flow" aria-live="polite">
+        <li class="pass" style="--i:0">
+          <b>
+            <span>$102.00</span>
+          </b>
+          <p>Leaves the sender’s wallet.</p>
+        </li>
+        <li class="pass" style="--i:1">
+          <b>
+            <span>$2.00</span>
+          </b>
+          <p>Kept as the fee. The agent earns a share of it.</p>
+        </li>
+        <li class="pass" style="--i:2">
+          <b>
+            <span>$100.00</span>
+          </b>
+          <p>Handed over in cash by the agent.</p>
+        </li>
+      </ol>
+      <p class="tip">
+        Example with a 2% fee and one currency. In the app, the fee depends on the service, and the amount is
+        converted when the currencies differ.
+      </p>
+    </div>
+  </Section>
+  <Section title="What I built" slant="up">
+    <article class="job">
+      <div>
+        <h3>From wallet to cash</h3>
+      </div>
+      <div>
+        <p class="what">
+          The app checks the balance, converts the currency, works out the fee and takes the money from the
+          wallet.
+        </p>
+        <p class="part">
+          All of it happens together or not at all. If one step fails, the wallet is left as it was.
+        </p>
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>At the counter</h3>
+        <p class="what">The receiver gives a code, and the agent’s screen shows how much to hand over.</p>
+        <p class="part">
+          A transfer can only be paid once. If a refund has been asked for, the payout waits until it is
+          settled.
+        </p>
+      </div>
+      <div class="pic">
+        <ExchainCounterDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Refunds</h3>
+        <p class="what">The sender can ask for the money back as long as the cash has not been collected.</p>
+        <p class="part">
+          An administrator accepts or rejects the request, and an email tells the sender what was decided.
+        </p>
+      </div>
+      <div class="pic">
+        <ExchainRefundsDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Around the transfer</h3>
+      </div>
+      <div>
+        <p class="what">I also built the saved beneficiaries and the support requests, with their screens.</p>
+        <p class="part">The app sends emails for sign-ups, transfers, refunds and support requests.</p>
+      </div>
+    </article>
+  </Section>
+  <Section title="The whole flow" slant="down" wine>
+    <div class="job">
+      <div>
+        <p class="what">Everything that surrounds one cash transfer.</p>
+        <p class="part">
+          Red marks the parts I built. My teammates built the wallets, the exchange rates and the other kinds
+          of transfer.
+        </p>
+        <p class="stack">Laravel, PHP, MySQL, React</p>
+        <p class="links">
+          <a href="https://github.com/dev-loves-code/Exchain" target="_blank" rel="noopener">
+            Backend code
+          </a>
+          <a href="https://github.com/dev-loves-code/Exchain-Frontend" target="_blank" rel="noopener">
+            Frontend code
+          </a>
+        </p>
+      </div>
+      <div class="pic">
+        <ExchainSystemDrawing />
+      </div>
+    </div>
+  </Section>
+</Project>
+
+<script>
+  import '@/scripts/transfer';
+</script>

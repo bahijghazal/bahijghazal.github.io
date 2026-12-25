@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 300" role="img" aria-label="A vehicle is registered, then active. It can move between active and in maintenance, and be decommissioned from either. A decommissioned vehicle never comes back.">
+<line x1="95" y1="46" x2="95" y2="120" class="m"/>
+<line x1="180" y1="134" x2="280" y2="134" class="m"/>
+<line x1="280" y1="150" x2="180" y2="150" class="m"/>
+<line x1="95" y1="164" x2="95" y2="276" class="m"/>
+<line x1="95" y1="276" x2="145" y2="276" class="m"/>
+<line x1="365" y1="164" x2="365" y2="276" class="m"/>
+<line x1="365" y1="276" x2="315" y2="276" class="m"/>
+<rect class="m" x="10" y="2" width="170" height="44"/>
+<text class="m" x="95.0" y="29.5">Registered</text>
+<rect class="m" x="10" y="120" width="170" height="44"/>
+<text class="m" x="95.0" y="147.5">Active</text>
+<rect class="m" x="280" y="120" width="170" height="44"/>
+<text class="m" x="365.0" y="147.5">In maintenance</text>
+<rect class="m" x="145" y="254" width="170" height="44"/>
+<text class="m" x="230.0" y="281.5">Decommissioned</text>
+</svg>

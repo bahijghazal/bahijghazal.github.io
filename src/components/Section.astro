@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  slant: 'up' | 'down';
+  id?: string;
+  wine?: boolean;
+  class?: string;
+}
+
+const { title, slant, id, wine, class: className } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['sec', className, 'cut', slant, { wine }]}
+  tabindex={id && !wine ? -1 : undefined}
+>
+  <i class="edge" aria-hidden="true"></i>
+  <h2>{title}</h2>
+  <slot />
+</section>

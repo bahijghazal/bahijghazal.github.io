@@ -1,0 +1,50 @@
+---
+import Base from './Base.astro';
+import Title from '@/components/Title.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  name: string;
+  description: string;
+  /** Title lines on wide screens, then on phones. */
+  wide: string[];
+  tall?: string[];
+  next: { name: string; href: string };
+}
+
+const { name, description, wide, tall = wide, next } = Astro.props;
+---
+
+<Base title={`${name}, ${site.name}`} description={description}>
+  <main class="project">
+    <section class="top2">
+      <nav aria-label="Main">
+        <a class="k" href="/">
+          {site.name}
+        </a>
+        <div>
+          <a class="k" href="/#projects">
+            All projects
+          </a>
+        </div>
+      </nav>
+      <h1 class:list={['name', { long: wide.length > 1 }]} aria-label={name}>
+        <Title class="wide" lines={wide} />
+        <Title class="tall" lines={tall} />
+      </h1>
+      <slot name="intro" />
+    </section>
+    <slot />
+    <section class="contact cut up next">
+      <i class="edge" aria-hidden="true"></i>
+      <p class="hi">Next project</p>
+      <a class="nx" href={next.href}>
+        {next.name}
+      </a>
+      <footer class="end">
+        <p>{site.name}</p>
+        <a href="/#projects">All projects</a>
+      </footer>
+    </section>
+  </main>
+</Base>

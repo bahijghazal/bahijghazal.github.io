@@ -1,0 +1,29 @@
+---
+import Base from '@/layouts/Base.astro';
+import Title from '@/components/Title.astro';
+import { site } from '@/data/site';
+---
+
+<Base title={`Page not found, ${site.name}`} description="This page does not exist.">
+  <main class="top2">
+    <nav aria-label="Main">
+      <a class="k" href="/">
+        {site.name}
+      </a>
+      <div>
+        <a class="k" href="/#projects">
+          All projects
+        </a>
+      </div>
+    </nav>
+    <h1 class="name" aria-label="Not found">
+      <Title lines={['NOT FOUND']} />
+    </h1>
+    <div class="intro">
+      <p class="lead">There is no page at this address.</p>
+      <p class="links">
+        <a href="/">Go to the main page</a>
+      </p>
+    </div>
+  </main>
+</Base>

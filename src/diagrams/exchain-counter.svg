@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 300" role="img" aria-label="The agent enters the reference code. The app checks that the transfer has not been paid or refunded and that no refund is open. If all is well, the agent hands over the cash and earns a commission. Otherwise the payout is refused.">
+<line x1="95" y1="46" x2="95" y2="84" class="m"/>
+<line x1="95" y1="128" x2="95" y2="166" class="m"/>
+<line x1="95" y1="210" x2="95" y2="248" class="m"/>
+<line x1="180" y1="106" x2="280" y2="106" class="d"/>
+<line x1="180" y1="270" x2="280" y2="270" class="m"/>
+<rect class="m" x="10" y="2" width="170" height="44"/>
+<text class="m" x="95.0" y="29.5">Reference code</text>
+<rect class="m" x="10" y="84" width="170" height="44"/>
+<text class="m" x="95.0" y="111.5">Check the transfer</text>
+<rect class="m" x="10" y="166" width="170" height="44"/>
+<text class="m" x="95.0" y="193.5">Hand over the cash</text>
+<rect class="m" x="10" y="248" width="170" height="44"/>
+<text class="m" x="95.0" y="275.5">Mark it as done</text>
+<rect class="m" x="280" y="84" width="170" height="44"/>
+<text class="m" x="365.0" y="111.5">Refuse</text>
+<rect class="m" x="280" y="248" width="170" height="44"/>
+<text class="m" x="365.0" y="275.5">Agent commission</text>
+<text x="365" y="152" style="text-anchor:middle">Already paid,</text>
+<text x="365" y="174" style="text-anchor:middle">refunded or disputed</text>
+</svg>

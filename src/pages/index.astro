@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/home/Hero.astro';
+import About from '@/components/home/About.astro';
+import Projects from '@/components/home/Projects.astro';
+import Experience from '@/components/home/Experience.astro';
+import Education from '@/components/home/Education.astro';
+import Skills from '@/components/home/Skills.astro';
+import Contact from '@/components/home/Contact.astro';
+import { site } from '@/data/site';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site,
+  sameAs: [site.github, site.linkedin],
+};
+---
+
+<Base
+  title={`${site.name}, ${site.role}`}
+  description="Portfolio of Bahij Ghazal, a software engineer working on software architecture, AI and Industry 4.0. Projects, experience, education and skills."
+>
+  <Hero />
+  <main>
+    <About />
+    <Projects />
+    <Experience />
+    <Education />
+    <Skills />
+    <Contact />
+  </main>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+</Base>

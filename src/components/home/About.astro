@@ -1,0 +1,27 @@
+---
+import photo from '@/assets/about.webp';
+---
+
+<section id="about" class="about" tabindex="-1">
+  <div class="me">
+    <img
+      src={photo.src}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      alt="Bahij Ghazal smiling with arms crossed, wearing round glasses and a white and green sweatshirt"
+    />
+  </div>
+  <div class="who">
+    <p class="hi">The real me</p>
+    <h2>About me</h2>
+    <p class="lead">
+      I studied computer and communications engineering at Antonine University in Lebanon, specialising in
+      software engineering. I’m now doing a master’s in Industry 4.0 in France.
+    </p>
+    <p>
+      I work from the domain outward: bounded contexts, explicit contracts and state with a single owner.
+      Services speak in events, and when one falls silent, the messages wait for its return.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 330" role="img" aria-label="CliniLink: the website talks to the API gateway, which leads to the login service and six clinic services. They exchange events through RabbitMQ. Bahij built the gateway and the login service.">
+<line x1="230" y1="46" x2="230" y2="96" class="m"/>
+<line x1="83" y1="118" x2="155" y2="118" class="m"/>
+<line x1="83" y1="118" x2="83" y2="190" class="m"/>
+<line x1="305" y1="118" x2="355" y2="118"/>
+<line x1="355" y1="118" x2="355" y2="190"/>
+<line x1="83" y1="234" x2="83" y2="284" class="m"/>
+<line x1="355" y1="234" x2="355" y2="284"/>
+<line x1="158" y1="212" x2="214" y2="212" class="m"/>
+<line x1="214" y1="212" x2="214" y2="306" class="m"/>
+<line x1="214" y1="306" x2="270" y2="306" class="m"/>
+<circle class="dot" cx="230" cy="46" r="4.5" style="--x:0px;--y:50px"/>
+<circle class="dot" cx="83" cy="118" r="4.5" style="--x:72px;--y:0px"/>
+<circle class="dot" cx="83" cy="118" r="4.5" style="--x:0px;--y:72px"/>
+<circle class="dot" cx="83" cy="234" r="4.5" style="--x:0px;--y:50px"/>
+<circle class="dot" cx="158" cy="212" r="4.5" style="--x:56px;--y:0px"/>
+<circle class="dot" cx="214" cy="212" r="4.5" style="--x:0px;--y:94px"/>
+<circle class="dot" cx="214" cy="306" r="4.5" style="--x:56px;--y:0px"/>
+<rect x="170.0" y="2" width="120" height="44"/>
+<text x="230" y="29.5">Website</text>
+<rect class="m" x="155.0" y="96" width="150" height="44"/>
+<text class="m" x="230" y="123.5">API gateway</text>
+<rect class="m" x="8.0" y="190" width="150" height="44"/>
+<text class="m" x="83" y="217.5">Login service</text>
+<rect x="282.0" y="178" width="170" height="44"/>
+<rect x="276.0" y="184" width="170" height="44"/>
+<rect x="270.0" y="190" width="170" height="44"/>
+<text x="355" y="217.5">Six clinic services</text>
+<rect x="8.0" y="284" width="150" height="44"/>
+<text x="83" y="311.5">Keycloak</text>
+<rect x="270.0" y="284" width="170" height="44"/>
+<text x="355" y="311.5">RabbitMQ events</text>
+</svg>

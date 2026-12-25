@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 300" role="img" aria-label="When a trip is completed, the trip service sends an event through RabbitMQ. The fleet service adds the distance to the vehicle and makes the driver available again.">
+<line x1="95" y1="46" x2="95" y2="84" class="m"/>
+<line x1="180" y1="106" x2="280" y2="106" class="m"/>
+<line x1="365" y1="128" x2="365" y2="166" class="m"/>
+<line x1="280" y1="188" x2="230" y2="188" class="m"/>
+<line x1="230" y1="188" x2="230" y2="232" class="m"/>
+<line x1="95" y1="254" x2="95" y2="232" class="m"/>
+<line x1="95" y1="232" x2="365" y2="232" class="m"/>
+<line x1="365" y1="232" x2="365" y2="254" class="m"/>
+<rect class="m" x="10" y="2" width="170" height="44"/>
+<text class="m" x="95.0" y="29.5">Trip completed</text>
+<rect class="m" x="10" y="84" width="170" height="44"/>
+<text class="m" x="95.0" y="111.5">Trip service</text>
+<rect x="280" y="84" width="170" height="44"/>
+<text x="365.0" y="111.5">RabbitMQ</text>
+<rect class="m" x="280" y="166" width="170" height="44"/>
+<text class="m" x="365.0" y="193.5">Fleet service</text>
+<rect class="m" x="10" y="254" width="170" height="44"/>
+<text class="m" x="95.0" y="281.5">Adds the distance</text>
+<rect class="m" x="280" y="254" width="170" height="44"/>
+<text class="m" x="365.0" y="281.5">Frees the driver</text>
+</svg>

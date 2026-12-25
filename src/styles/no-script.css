@@ -1,0 +1,4 @@
+/* The demos need JavaScript, so their controls stay away without it. */
+html:not(.js) :is(.groups, .km, .sosb) {
+  display: none;
+}

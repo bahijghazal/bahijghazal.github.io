@@ -1,0 +1,267 @@
+.note {
+  margin-top: 16px;
+  max-width: calc((100% - 7vw) * 5 / 11);
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.ast {
+  color: #ff4a50;
+}
+.ed .ast {
+  margin-left: 0.06em;
+}
+.ed h3 {
+  font-size: clamp(32px, 2.9vw, 46px);
+  line-height: 1;
+}
+.ed p {
+  margin-top: 5px;
+  color: var(--mut);
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.eds {
+  position: relative;
+  margin-top: 62px;
+  --T: 1.9s;
+}
+.ed {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+  border-top: 1px solid var(--rule);
+}
+.ed > div:first-child {
+  padding: 21px 0 22px;
+  align-self: center;
+}
+.track {
+  position: relative;
+  min-height: 112px;
+}
+.bar {
+  position: absolute;
+  inset: 0;
+  transform: skewX(-16deg);
+}
+.bar i {
+  position: absolute;
+  top: calc(50% - 10px);
+  height: 40px;
+  width: calc(100% / 58 - 3px);
+  background: #2a0a0d;
+}
+.bar b,
+.bar u {
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+}
+.bar u {
+  background: #fff;
+  opacity: 0;
+}
+.track em {
+  position: absolute;
+  top: calc(50% - 41px);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 26px;
+  white-space: nowrap;
+  background: var(--bg);
+  padding: 0 6px;
+}
+.track:has(.s) {
+  min-height: 96px;
+}
+.track:has(.s) .bar i {
+  top: calc(50% - 20px);
+}
+.track em.s {
+  top: calc(50% - 13px);
+}
+.grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc((100% - 7vw) * 6 / 11);
+  pointer-events: none;
+}
+.grid i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #2c0b0e;
+}
+.grid span {
+  position: absolute;
+  bottom: 100%;
+  padding-bottom: 9px;
+  transform: translateX(-50%);
+  color: var(--mut);
+  font-size: 16px;
+}
+.ed > * {
+  position: relative;
+  z-index: 1;
+}
+.now {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform: translateX(var(--now, 100%));
+}
+.now::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: -10px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 14px 2px rgba(255, 70, 80, 0.75);
+}
+.now span {
+  bottom: auto;
+  top: calc(100% + 12px);
+  left: 0;
+  padding: 0;
+  color: var(--fg);
+  font-weight: 500;
+}
+.now:not(.live) {
+  opacity: 0;
+}
+#education {
+  padding-bottom: 130px;
+  overflow-x: clip;
+}
+@media (max-width: 760px) {
+  .note {
+    margin-top: 20px;
+    max-width: none;
+    font-size: 16px;
+  }
+  .eds {
+    margin-top: 26px;
+  }
+  .ed {
+    display: block;
+  }
+  .ed h3 {
+    font-size: 9.6vw;
+  }
+  .ed p {
+    font-size: 17px;
+  }
+  .ed > div:first-child {
+    padding: 18px 0 0;
+  }
+  .track {
+    min-height: 0;
+    height: 92px;
+  }
+  .track,
+  .yrs {
+    width: round(down, 100%, 29px);
+  }
+  .bar i {
+    height: 30px;
+    top: 40px;
+    width: calc(100% / 58 - 2px);
+  }
+  .track em {
+    top: 10px;
+    font-size: 16px;
+    padding: 0 4px;
+  }
+  .track:has(.s) {
+    min-height: 0;
+    height: 62px;
+  }
+  .track:has(.s) .bar i {
+    top: 14px;
+  }
+  .track em.s {
+    top: 16px;
+  }
+  .grid {
+    width: 100%;
+  }
+  .grid > i,
+  .grid > .yl {
+    display: none;
+  }
+  .now::before {
+    display: none;
+  }
+  .now span {
+    display: none;
+  }
+  .yrs {
+    display: block !important;
+  }
+  #education {
+    padding-bottom: 80px;
+  }
+}
+.yrs {
+  display: none;
+  position: relative;
+  height: 24px;
+}
+.yrs span {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--mut);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .bar b {
+    transform: scaleY(0);
+    transition: transform 0.45s calc(var(--d) * var(--T)) cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  .js .eds.in .bar b {
+    transform: none;
+  }
+  .js .now {
+    transform: none;
+    transition: transform var(--T) linear;
+  }
+  .js .eds.in .now {
+    transform: translateX(var(--now, 100%));
+  }
+  .js .now span {
+    opacity: 0;
+    transition: opacity 0.4s var(--T);
+  }
+  .js .eds.in .now span {
+    opacity: 1;
+  }
+  .js .track em {
+    opacity: 0;
+    transition: opacity 0.4s calc(var(--e) * var(--T));
+  }
+  .js .eds.in .track em {
+    opacity: 1;
+  }
+  .eds.on .bar u {
+    animation: wave 5.5s calc(var(--T) + 0.8s + var(--d) * 1.5s) infinite;
+  }
+  @keyframes wave {
+    0%,
+    9%,
+    100% {
+      opacity: 0;
+    }
+    3% {
+      opacity: 0.62;
+    }
+  }
+}

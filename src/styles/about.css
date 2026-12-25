@@ -1,0 +1,93 @@
+.go {
+  margin-top: 16px;
+}
+.about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  outline: 0;
+  padding: 0 max(3.4vw, calc(50vw - 746px));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 6vw;
+  align-items: center;
+}
+.about::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#c8131e, #ad101a 48%, #5a0a10 80%, var(--bg) 99%);
+  clip-path: polygon(0 0, 100% 11vw, 100% 100%, 0 100%);
+}
+.me {
+  align-self: end;
+  padding-top: 7vw;
+}
+.me img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask: linear-gradient(#000 72%, transparent 98%);
+  mask: linear-gradient(#000 72%, transparent 98%);
+}
+.who {
+  padding: 13vw 0 7vw;
+}
+.about .hi {
+  font-size: clamp(62px, 6vw, 96px);
+  margin: 0 0 4px 4px;
+}
+.about h2 {
+  font: 400 clamp(100px, 15.6vw, 250px)/0.84 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+  margin-left: -0.02em;
+}
+.lead {
+  font-size: clamp(21px, 1.9vw, 29px);
+  line-height: 1.36;
+  margin-top: 34px;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+.lead + p {
+  font-size: clamp(18px, 1.35vw, 21px);
+  margin-top: 20px;
+  max-width: 32em;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .about {
+    display: block;
+    padding: 0 5vw 30px;
+  }
+  .me {
+    padding-top: 17vw;
+    margin: 0 -2vw;
+  }
+  .who {
+    padding: 0;
+    margin-top: -5vw;
+    position: relative;
+  }
+  .about h2 {
+    font-size: 33vw;
+  }
+  .lead {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .me img {
+    transform: translateY(46px);
+    opacity: 0;
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.6s;
+  }
+  .js .about.in .me img {
+    transform: none;
+    opacity: 1;
+  }
+}

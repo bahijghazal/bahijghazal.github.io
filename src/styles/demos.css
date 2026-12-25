@@ -1,0 +1,501 @@
+.name.long {
+  height: auto;
+}
+.name.long .wide {
+  height: clamp(200px, 35vw, 540px);
+}
+.name.long .tall {
+  height: auto;
+}
+.name .tall {
+  display: none;
+}
+.project .pic {
+  align-self: start;
+}
+.fare .groups + .groups,
+.cash .groups + .groups {
+  margin-top: 10px;
+}
+.km {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 20px;
+  margin-top: 34px;
+  font-size: 18px;
+  color: var(--mut);
+}
+.km output {
+  color: var(--fg);
+  font-weight: 600;
+}
+.km input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.km input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #8b3a40;
+}
+.km input::-moz-range-track {
+  height: 2px;
+  background: #8b3a40;
+}
+.km input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 28px;
+  margin-top: -13px;
+  border: 0;
+  border-radius: 0;
+  background: #f4efed;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.km input::-moz-range-thumb {
+  width: 44px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: #f4efed;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.km input:focus-visible {
+  outline: 2px solid #ff5a5f;
+  outline-offset: 3px;
+}
+.bill {
+  position: relative;
+  height: clamp(64px, 7vw, 108px);
+  margin-top: 22px;
+  background: #3a0c11;
+  overflow: hidden;
+  clip-path: polygon(26px 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+}
+.bill i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: #dc1a26;
+}
+.bill i:nth-child(2) {
+  background: #8f6d6a;
+}
+.bill i:nth-child(3) {
+  background: #f4efed;
+}
+.sum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 3vw;
+  margin: 26px 0 0;
+}
+.sum dt {
+  font-size: 18px;
+  color: var(--mut);
+}
+.sum dt::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 9px;
+  vertical-align: -1px;
+  background: #dc1a26;
+}
+.sum div:nth-child(2) dt::before {
+  background: #8f6d6a;
+}
+.sum div:nth-child(3) dt::before {
+  background: #f4efed;
+}
+.sum .tot dt::before {
+  display: none;
+}
+.sum dd {
+  margin: 0;
+  font: 400 clamp(44px, 4.6vw, 74px)/1.05 'League Gothic';
+  font-stretch: 88%;
+}
+.sum dd.how {
+  font:
+    400 17px/1.4 'Sofia Sans',
+    sans-serif;
+  color: var(--mut);
+}
+.sum .off dd:not(.how) {
+  color: #a08a87;
+}
+.sos {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+  align-items: start;
+  margin-top: 44px;
+}
+.sosl {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.tip {
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.4;
+  max-width: 36em;
+}
+.sos button {
+  font: inherit;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  background: none;
+}
+.sos button:focus-visible,
+.lvs button:focus-visible {
+  outline: 2px solid #ff5a5f;
+  outline-offset: 4px;
+}
+.sos .sosb {
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dc1a26;
+  font: 400 clamp(96px, 9vw, 136px)/1 'League Gothic';
+  font-stretch: 88%;
+  padding-top: 0.06em;
+}
+.cd {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 20px;
+}
+.cd b {
+  font: 400 104px/0.9 'League Gothic';
+  min-width: 0.38em;
+}
+.choose {
+  width: 100%;
+}
+.cdb {
+  display: block;
+  height: 4px;
+  margin: 12px 0 20px;
+  background: #5a1219;
+}
+.cdb i {
+  display: block;
+  height: 100%;
+  background: #f4efed;
+  transform-origin: left;
+}
+.types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sos .types button {
+  min-height: 72px;
+  padding: 10px 26px;
+  text-align: left;
+  font-size: 20px;
+  font-weight: 600;
+  background: #a3131d;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+.types button:hover,
+.types button:focus-visible {
+  background: #dc1a26 !important;
+}
+.types span {
+  display: block;
+  font-weight: 400;
+  font-size: 17px;
+  text-align: left;
+}
+.said {
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.36;
+  max-width: 22em;
+}
+.resp ol {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.resp li {
+  position: relative;
+  padding: 0 0 22px 36px;
+  font-size: 19px;
+  color: #a99391;
+}
+.resp li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #8b5a5c;
+  transform: skewX(-14deg);
+}
+.resp li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: 0;
+  width: 2px;
+  background: #5a2a2e;
+}
+.resp .done,
+.resp .cur {
+  color: var(--fg);
+}
+.resp .done::before {
+  background: #dc1a26;
+  border-color: #dc1a26;
+}
+.resp .cur::before {
+  background: #f4efed;
+  border-color: #f4efed;
+}
+.resp .done::after {
+  background: #dc1a26;
+}
+.sos .again {
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--red);
+  padding: 0;
+}
+.map {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #1d0609;
+}
+.map .st {
+  fill: none;
+  stroke: #4a1a1f;
+  stroke-width: 7;
+}
+.map .rt {
+  fill: none;
+  stroke: #8f6d6a;
+  stroke-width: 4;
+}
+.map .rd {
+  fill: none;
+  stroke: #e5232e;
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.map .yo {
+  fill: #f4efed;
+}
+.map .pu {
+  fill: none;
+  stroke: #f4efed;
+  stroke-width: 2;
+  opacity: 0.5;
+}
+.map .un {
+  fill: #ff3540;
+  stroke: #1d0609;
+  stroke-width: 2;
+}
+.map text {
+  font:
+    600 18px 'Sofia Sans',
+    sans-serif;
+  fill: var(--fg);
+  text-anchor: middle;
+}
+.lvs {
+  margin-top: 44px;
+  border-bottom: 1px solid #5a2a2e;
+}
+.lvs button {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 11fr) minmax(0, 3.2fr);
+  gap: 2vw;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid #5a2a2e;
+  border-radius: 0;
+  background: none;
+  color: #c3b3b0;
+  text-align: left;
+  cursor: pointer;
+  font:
+    400 18px/1.35 'Sofia Sans',
+    sans-serif;
+}
+.lvs b {
+  font: 400 clamp(60px, 6.4vw, 102px)/0.95 'League Gothic';
+  font-stretch: 88%;
+  padding-top: 0.05em;
+}
+.tl {
+  display: flex;
+  height: clamp(38px, 4vw, 62px);
+}
+.tl i {
+  flex: 0 0 calc(100% / 18);
+  position: relative;
+}
+.tl i::before {
+  content: '';
+  position: absolute;
+  inset: 0 -3px 0 2px;
+  background: #651a22;
+  clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
+}
+.lvs button:hover,
+.lvs [aria-pressed='true'] {
+  color: #fff;
+}
+.lvs button:hover i::before {
+  background: #8f1c26;
+}
+.lvs [aria-pressed='true'] i::before {
+  background: #dc1a26;
+}
+.lvr em {
+  font-style: normal;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flow b {
+  font-variant-numeric: tabular-nums;
+}
+.cash .tip {
+  margin-top: 34px;
+}
+@media (max-width: 760px) {
+  .name .wide {
+    display: none;
+  }
+  .name .tall {
+    display: block;
+  }
+  .sum {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 5vw;
+  }
+  .sum dd {
+    font-size: 13vw;
+  }
+  .sos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+  }
+  .sosl {
+    min-height: 0;
+  }
+  .sosb {
+    align-self: center;
+  }
+  .sos .types button {
+    padding: 8px 20px;
+    font-size: 18px;
+  }
+  .lvs {
+    margin-top: 28px;
+  }
+  .lvs button {
+    grid-template-columns: 15vw minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .lvs b {
+    font-size: 15vw;
+    grid-row: span 2;
+  }
+  .tl {
+    height: 30px;
+    align-self: end;
+  }
+  .tl i::before {
+    inset: 0 -1px 0 1px;
+  }
+  .ct {
+    align-self: start;
+  }
+  .flow b {
+    font-size: 12vw;
+  }
+  .project .lede {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bill i {
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tl i::before,
+  .lvs button {
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .choose .cdb i {
+    animation: cd 8s linear both;
+  }
+  @keyframes cd {
+    to {
+      transform: scaleX(0);
+    }
+  }
+  .sosb {
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sosb:hover {
+    transform: scale(1.03);
+  }
+  .sosb:active {
+    transform: scale(0.97);
+  }
+  .going .pu {
+    animation: pu 1.8s ease-out infinite;
+    transform-origin: 458px 275px;
+  }
+  @keyframes pu {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  .lvr p {
+    --n: 0;
+  }
+  .flow .pass b::after {
+    transition-duration: 0.24s;
+    transition-delay: calc(var(--i) * 0.18s);
+  }
+  .flow .pass b {
+    transition-delay: calc(var(--i) * 0.18s + 0.06s);
+  }
+}

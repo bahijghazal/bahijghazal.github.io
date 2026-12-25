@@ -1,0 +1,186 @@
+---
+import Project from '@/layouts/Project.astro';
+import Section from '@/components/Section.astro';
+import EmergencySosStepsDrawing from '@/diagrams/emergency-sos-steps.svg';
+import EmergencySystemDrawing from '@/diagrams/emergency-system.svg';
+---
+
+<Project
+  name="Lebanon Emergency App"
+  description="A mobile app for asking for help in an emergency and following the response on a map."
+  wide={['LEBANON', 'EMERGENCY APP']}
+  tall={['LEBANON', 'EMERGENCY', 'APP']}
+  next={{ name: 'Assisted Assembly Station', href: '/projects/assembly/' }}
+>
+  <Fragment slot="intro">
+    <div class="intro">
+      <p class="lead">
+        A mobile app for asking for help in an emergency and following the response on a map.
+      </p>
+      <div>
+        <p>I built the SOS screens, the live map, sign-up and profiles, and redesigned the home page.</p>
+        <p class="part">Team project, May to June 2026. The code is private.</p>
+      </div>
+    </div>
+    <div class="why">
+      <p>
+        In an emergency, nobody has time to read instructions. People press, and then they need to know that
+        something is happening.
+      </p>
+      <p>
+        So the path from the button to the map had to be short, and it had to keep going even when the person
+        could not.
+      </p>
+    </div>
+  </Fragment>
+
+  <Section title="Eight seconds" slant="down" wine>
+    <p class="lede">
+      The app gives you eight seconds to say what is wrong. If you can’t, the alert goes out anyway. Try both.
+    </p>
+    <div class="sos">
+      <div class="sosl">
+        <button type="button" class="sosb">
+          SOS
+        </button>
+        <div class="choose" hidden>
+          <p class="cd">
+            <b>8</b> <span>seconds to choose</span>
+          </p>
+          <i class="cdb">
+            <i></i>
+          </i>
+          <div class="types">
+            <button type="button">
+              Medical
+              <span lang="ar" dir="rtl">
+                طوارئ طبية
+              </span>
+            </button>
+            <button type="button">
+              Security
+              <span lang="ar" dir="rtl">
+                خطر أمني
+              </span>
+            </button>
+            <button type="button">
+              Fire
+              <span lang="ar" dir="rtl">
+                حريق
+              </span>
+            </button>
+            <button type="button">
+              Explosion
+              <span lang="ar" dir="rtl">
+                انفجار
+              </span>
+            </button>
+            <button type="button">
+              Collapse
+              <span lang="ar" dir="rtl">
+                انهيار
+              </span>
+            </button>
+            <button type="button">
+              Disaster
+              <span lang="ar" dir="rtl">
+                كارثة طبيعية
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="resp" hidden>
+          <p class="said" aria-live="polite"></p>
+          <ol>
+            <li>Alert sent</li>
+            <li>Received by emergency center</li>
+            <li>Unit assigned</li>
+            <li>Team dispatched</li>
+            <li>Responder nearby</li>
+          </ol>
+          <button type="button" class="again">
+            Start again
+          </button>
+        </div>
+        <p class="tip">Only a demonstration. Nothing is sent.</p>
+      </div>
+      <svg
+        class="map"
+        viewBox="0 0 560 420"
+        role="img"
+        aria-label="A map with a route from the responder to the person who asked for help"
+      >
+        <g class="st">
+          <path d="M-10 90L570 40M-10 210L570 150M-10 330L570 262M-10 440L570 372M70 -10L110 430M190 -10L230 430M310 -10L350 430M430 -10L470 430" />
+        </g>
+        <path class="rt" d="M84 82L198 72L209 188L329 175L340 289L458 275" />
+        <path class="rd" pathLength="1" d="M84 82L198 72L209 188L329 175L340 289L458 275" />
+        <circle class="pu" cx="458" cy="275" r="16" />
+        <circle class="yo" cx="458" cy="275" r="9" />
+        <text x="458" y="318">
+          You
+        </text>
+        <path class="un" d="M-13 -9H7L13 0L7 9H-13Z" transform="translate(84 82)" />
+      </svg>
+    </div>
+  </Section>
+  <Section title="What I built" slant="up">
+    <article class="job">
+      <div>
+        <h3>The SOS screens</h3>
+        <p class="what">
+          One button, one question with six answers in English and Arabic, then the alert is on its way.
+        </p>
+        <p class="part">
+          I built these screens and the timeline that shows each step of the response. A teammate connected
+          the alert to the database.
+        </p>
+      </div>
+      <div class="pic">
+        <EmergencySosStepsDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>The live map</h3>
+      </div>
+      <div>
+        <p class="what">
+          The map draws the real route by road between the responder and you, with the distance and the time
+          left.
+        </p>
+        <p class="part">
+          I used Google Maps for the route and Cloud Firestore for the assigned unit. The responder’s movement
+          along the route is simulated.
+        </p>
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Accounts and profiles</h3>
+      </div>
+      <div>
+        <p class="what">I built sign-up, login and the profile pages with Firebase Authentication.</p>
+        <p class="part">
+          I also redesigned the home page and gave the whole app one shared set of colours and styles.
+        </p>
+      </div>
+    </article>
+  </Section>
+  <Section title="The whole app" slant="down" wine>
+    <div class="job">
+      <div>
+        <p class="what">One mobile app for the public and one dashboard for the people who respond.</p>
+        <p class="part">Red marks the parts I built. My teammates built the others.</p>
+        <p class="stack">Flutter, Dart, Firebase Authentication, Cloud Firestore, Google Maps, React</p>
+      </div>
+      <div class="pic">
+        <EmergencySystemDrawing />
+      </div>
+    </div>
+  </Section>
+</Project>
+
+<script>
+  import '@/scripts/sos';
+</script>

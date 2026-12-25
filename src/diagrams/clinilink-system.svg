@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 500" role="img" aria-label="The website talks to the API gateway, which leads to the login service and six clinic services. They exchange events through RabbitMQ. The login service uses Keycloak. Bahij built the login service and most of the gateway.">
+<line x1="230" y1="46" x2="230" y2="92" class="m"/>
+<line x1="155" y1="114" x2="77" y2="114" class="m"/>
+<line x1="77" y1="114" x2="77" y2="180" class="m"/>
+<line x1="305" y1="114" x2="341" y2="114"/>
+<line x1="341" y1="114" x2="341" y2="162"/>
+<line x1="77" y1="224" x2="77" y2="290" class="m"/>
+<line x1="108" y1="224" x2="108" y2="257" class="m"/>
+<line x1="108" y1="257" x2="172" y2="257" class="m"/>
+<line x1="172" y1="257" x2="172" y2="434" class="m"/>
+<line x1="341" y1="410" x2="341" y2="434"/>
+<rect class="g" x="222" y="162" width="236" height="248"/>
+<rect x="170" y="2" width="120" height="44"/>
+<text x="230.0" y="29.5">Website</text>
+<rect class="m" x="155" y="92" width="150" height="44"/>
+<text class="m" x="230.0" y="119.5">API gateway</text>
+<rect class="m" x="2" y="180" width="150" height="44"/>
+<text class="m" x="77.0" y="207.5">Login service</text>
+<rect x="2" y="290" width="150" height="44"/>
+<text x="77.0" y="317.5">Keycloak</text>
+<text x="340" y="191">Appointments</text>
+<text x="340" y="230">Doctor availability</text>
+<text x="340" y="269">Waiting queues</text>
+<text x="340" y="308">Medical records</text>
+<text x="340" y="347">Ratings</text>
+<text x="340" y="386">Notifications</text>
+<rect x="130" y="434" width="328" height="44"/>
+<text x="294.0" y="461.5">RabbitMQ events</text>
+</svg>

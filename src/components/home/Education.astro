@@ -1,0 +1,86 @@
+---
+import Section from '@/components/Section.astro';
+import { education, monthOf, MONTHS } from '@/data/education';
+
+const percent = (month: number) => `${((month / MONTHS) * 100).toFixed(3)}%`;
+const share = (month: number) => (month / MONTHS).toFixed(3);
+const years = [2023, 2024, 2025, 2026, 2027].map((year) => ({ year, left: percent(monthOf(year, 1)) }));
+
+// Each month is a little brighter than the one before.
+const first = [106, 11, 18];
+const last = [230, 29, 41];
+const shade = (month: number) =>
+  '#' +
+  first
+    .map((c, i) => Math.round(c + ((last[i] - c) * month) / (MONTHS - 1)))
+    .map((c) => c.toString(16).padStart(2, '0'))
+    .join('');
+const months = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const note = education.find((item) => item.note)?.note;
+---
+
+<Section id="education" title="Education" slant="up">
+  <div class="eds">
+    <div class="grid" aria-hidden="true">
+      {years.map(({ year, left }) => (
+        <>
+          <i style={`left:${left}`}></i>
+          <span class="yl" style={`left:${left}`}>
+            {year}
+          </span>
+        </>
+      ))}
+      <div class="now">
+        <span>Today</span>
+      </div>
+    </div>
+    {education.map((item) => (
+      <div class="ed">
+        <div>
+          <h3>
+            {item.school}
+            {item.note && (
+              <span class="ast" aria-hidden="true">
+                *
+              </span>
+            )}
+          </h3>
+          <p>{item.detail}</p>
+        </div>
+        <div class="track">
+          <div class="bar" aria-hidden="true">
+            {months(item.from, item.to).map((m) => (
+              <i data-m={m} style={`left:${percent(m)};--d:${share(m)};--c:${shade(m)}`}>
+                <b></b>
+                <u></u>
+              </i>
+            ))}
+          </div>
+          {/* Short bars leave room for the dates beside them, the long one has them on top. */}
+          {item.from > 0 ? (
+            <em class="s" style={`right:calc(${percent(MONTHS - item.from)} + 10px);--e:${share(item.from)}`}>
+              {item.period}
+            </em>
+          ) : (
+            <em style="left:-6px;--e:0">{item.period}</em>
+          )}
+        </div>
+      </div>
+    ))}
+    <div class="yrs" aria-hidden="true">
+      {years.map(({ year, left }) => (
+        <span style={`left:${left}`}>{year}</span>
+      ))}
+    </div>
+  </div>
+  <p class="note">
+    <span class="ast" aria-hidden="true">
+      *
+    </span>{' '}
+    {note}
+  </p>
+</Section>
+
+<script>
+  import '@/scripts/education';
+</script>

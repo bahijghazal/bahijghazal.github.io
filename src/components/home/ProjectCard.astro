@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  stack: string;
+  code?: { name: string; href: string }[];
+  big?: boolean;
+}
+
+const { title, href, stack, code = [], big } = Astro.props;
+---
+
+<article class:list={['proj', { big }]}>
+  <h3>{title}</h3>
+  <div class="body">
+    <div class="txt">
+      <p class="what">
+        <slot name="what" />
+      </p>
+      <p class="part">
+        <slot name="part" />
+      </p>
+      <p class="stack">{stack}</p>
+      <p class="links">
+        <a href={href} aria-label={`Open project: ${title}`}>
+          Open project
+        </a>
+        {code.map((link) => (
+          <a href={link.href} target="_blank" rel="noopener" aria-label={`${link.name}: ${title}`}>
+            {link.name}
+          </a>
+        ))}
+      </p>
+    </div>
+    <div class="pic">
+      <slot />
+    </div>
+  </div>
+</article>

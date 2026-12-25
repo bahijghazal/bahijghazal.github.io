@@ -1,0 +1,159 @@
+---
+import Project from '@/layouts/Project.astro';
+import Section from '@/components/Section.astro';
+import AssemblyStepsDrawing from '@/diagrams/assembly-steps.svg';
+import AssemblyTraceDrawing from '@/diagrams/assembly-trace.svg';
+import AssemblySystemDrawing from '@/diagrams/assembly-system.svg';
+---
+
+<Project
+  name="Assisted Assembly Station"
+  description="A system model of a workstation that helps a worker assemble products by hand."
+  wide={['ASSISTED', 'ASSEMBLY STATION']}
+  tall={['ASSISTED', 'ASSEMBLY', 'STATION']}
+  next={{ name: 'Exchain', href: '/projects/exchain/' }}
+>
+  <Fragment slot="intro">
+    <div class="intro">
+      <p class="lead">A system model of a workstation that helps a worker assemble products by hand.</p>
+      <div>
+        <p>
+          I built the model in Capella, from the worker’s needs down to the physical parts, and traced 29
+          requirements through it.
+        </p>
+        <p class="part">University project at UPPA. The result is a model, not a built station.</p>
+      </div>
+    </div>
+    <div class="why">
+      <p>
+        A worker assembles four versions of the same product by hand. It is easy to take the wrong part or to
+        skip a step.
+      </p>
+      <p>
+        Before anyone buys a sensor or a screen, a model can settle what the station must do, and show what
+        has been forgotten.
+      </p>
+    </div>
+  </Fragment>
+
+  <Section title="Four levels" slant="down" wine>
+    <p class="lede">
+      Arcadia, the method behind Capella, goes from the need to the solution in four levels. Each tile is one
+      element of my model. Choose a level.
+    </p>
+    <div class="lvs">
+      <button type="button" aria-pressed="true">
+        <b>OA</b>
+        <span class="tl" aria-hidden="true">
+          {Array.from({ length: 4 }, () => (
+            <i></i>
+          ))}
+        </span>
+        <span class="ct">4 scenarios</span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <b>SA</b>
+        <span class="tl" aria-hidden="true">
+          {Array.from({ length: 12 }, () => (
+            <i></i>
+          ))}
+        </span>
+        <span class="ct">12 functions</span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <b>LA</b>
+        <span class="tl" aria-hidden="true">
+          {Array.from({ length: 17 }, () => (
+            <i></i>
+          ))}
+        </span>
+        <span class="ct">17 functions in 6 components</span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <b>PA</b>
+        <span class="tl" aria-hidden="true">
+          {Array.from({ length: 18 }, () => (
+            <i></i>
+          ))}
+        </span>
+        <span class="ct">18 functions in 15 components</span>
+      </button>
+    </div>
+    <div class="res lvr" aria-live="polite">
+      <p>
+        <strong>Operational Analysis</strong>
+        <span>
+          <em>What does the worker need to do?</em> Before any machine, this level describes the work itself.
+          Four scenarios follow people through it.
+        </span>
+      </p>
+      <p hidden>
+        <strong>System Analysis</strong>
+        <span>
+          <em>What must the station do for them?</em> The station is still a closed box here. Only what it
+          must do is decided, in 12 functions.
+        </span>
+      </p>
+      <p hidden>
+        <strong>Logical Architecture</strong>
+        <span>
+          <em>How is that work divided?</em> The box opens. 17 functions are shared between 6 logical
+          components, with no technology chosen yet.
+        </span>
+      </p>
+      <p hidden>
+        <strong>Physical Architecture</strong>
+        <span>
+          <em>What is it made of?</em> The last level names real parts: 9 pieces of hardware and 6 of software
+          carry 18 functions.
+        </span>
+      </p>
+    </div>
+  </Section>
+  <Section title="What I built" slant="up">
+    <article class="job">
+      <div>
+        <h3>One step at a time</h3>
+        <p class="what">
+          The station shows the step, points to the bin with the right part and waits for the worker to
+          confirm.
+        </p>
+        <p class="part">
+          A step done out of order is caught right away. The progress of each unit is saved, so the next shift
+          can pick it up.
+        </p>
+      </div>
+      <div class="pic">
+        <AssemblyStepsDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Nothing forgotten</h3>
+        <p class="what">I wrote 29 requirements and linked them to the elements of the model.</p>
+        <p class="part">If a requirement changes, the links show which functions and parts it affects.</p>
+      </div>
+      <div class="pic">
+        <AssemblyTraceDrawing />
+      </div>
+    </article>
+  </Section>
+  <Section title="The station" slant="down" wine>
+    <div class="job">
+      <div>
+        <p class="what">What the station does for the worker, and what it tells the supervisor.</p>
+        <p class="part">
+          It alerts the supervisor when a bin is empty or when the parts do not match the product variant.
+        </p>
+        <p class="stack">Capella, Arcadia, model-based systems engineering, requirements traceability</p>
+      </div>
+      <div class="pic">
+        <AssemblySystemDrawing />
+      </div>
+    </div>
+  </Section>
+</Project>
+
+<script>
+  import '@/scripts/levels';
+</script>

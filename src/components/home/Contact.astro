@@ -1,0 +1,48 @@
+---
+import { site } from '@/data/site';
+
+// Many computers have no mail app set up, so the big link opens a new message in Gmail.
+// The written address opens the visitor's own mail app and can be copied.
+const compose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email ?? '')}`;
+---
+
+<section id="contact" class="contact cut up" tabindex="-1">
+  <i class="edge" aria-hidden="true"></i>
+  <div class="in2">
+    <h2>
+      <span>Get in</span>
+      <span>touch</span>
+    </h2>
+    <ul>
+      {site.email && (
+        <li class="mail">
+          <a href={compose} target="_blank" rel="noopener" aria-label="Email, opens Gmail">
+            <span>Email</span>
+          </a>
+          <a class="address" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </li>
+      )}
+      <li>
+        <a href={site.github} target="_blank" rel="noopener">
+          <span>GitHub</span>
+        </a>
+      </li>
+      <li>
+        <a href={site.linkedin} target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+        </a>
+      </li>
+      <li>
+        <a href={site.cv} download>
+          <span>Download CV</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <footer class="end">
+    <p>{site.name}</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</section>

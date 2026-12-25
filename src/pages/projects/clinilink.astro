@@ -1,0 +1,206 @@
+---
+import Project from '@/layouts/Project.astro';
+import Section from '@/components/Section.astro';
+import ClinilinkAccountsDrawing from '@/diagrams/clinilink-accounts.svg';
+import ClinilinkMessagesDrawing from '@/diagrams/clinilink-messages.svg';
+import ClinilinkSystemDrawing from '@/diagrams/clinilink-system.svg';
+---
+
+<Project
+  name="CliniLink"
+  description="A platform for clinics to manage appointments, doctors’ availability, waiting queues and medical records."
+  wide={['CLINILINK']}
+  next={{ name: 'Fleet Management Platform', href: '/projects/fleet/' }}
+>
+  <Fragment slot="intro">
+    <div class="intro">
+      <p class="lead">
+        A platform for clinics to manage appointments, doctors’ availability, waiting queues and medical
+        records.
+      </p>
+      <div>
+        <p>I built the login service, most of the API gateway, the login screens and the account pages.</p>
+        <p class="part">University project in a team of five, November to December 2026.</p>
+        <p class="links">
+          <a href="https://github.com/abdelhaqelamraoui/CliniLink" target="_blank" rel="noopener">
+            Code
+          </a>
+        </p>
+      </div>
+    </div>
+    <div class="why">
+      <p>
+        A clinic runs on many things at once: the calendar, the waiting room, the patient’s file. We gave each
+        one its own service and its own database.
+      </p>
+      <p>
+        All of them depend on the same two answers. Who is asking? And what is that person allowed to do?
+        Answering them was my part.
+      </p>
+    </div>
+  </Fragment>
+
+  <Section title="Five gates" slant="down" wine id="gate">
+    <p class="lede">
+      Every request to CliniLink enters through the gateway and passes five checks, in this order. Send one
+      and see where it stops.
+    </p>
+    <div class="groups send" role="group" aria-label="Choose a request to send">
+      <button type="button" aria-pressed="true">
+        Valid request
+      </button>
+      <button type="button" aria-pressed="false">
+        No token
+      </button>
+      <button type="button" aria-pressed="false">
+        Too many requests
+      </button>
+      <button type="button" aria-pressed="false">
+        Broken data
+      </button>
+      <button type="button" aria-pressed="false">
+        Slow service
+      </button>
+    </div>
+    <ol class="gates">
+      <li style="--i:0">
+        <b>
+          <span>Route</span>
+        </b>
+        <p>Find the service that owns this address.</p>
+      </li>
+      <li style="--i:1">
+        <b>
+          <span>Token</span>
+        </b>
+        <p>Check who is asking, and that the token is real.</p>
+      </li>
+      <li style="--i:2">
+        <b>
+          <span>Limit</span>
+        </b>
+        <p>At most 120 requests a minute for each person.</p>
+      </li>
+      <li style="--i:3">
+        <b>
+          <span>Check</span>
+        </b>
+        <p>Refuse bodies that are too big or badly formed.</p>
+      </li>
+      <li style="--i:4">
+        <b>
+          <span>Forward</span>
+        </b>
+        <p>Pass it on, and give up after two seconds.</p>
+      </li>
+    </ol>
+    <div class="res" aria-live="polite">
+      <p>
+        <strong>Through</strong>
+        <span>The appointment service answers, and the answer goes back to the patient.</span>
+      </p>
+      <p hidden>
+        <strong>401 Unauthenticated</strong>
+        <span>Stopped at the second gate. No clinic service ever sees the request.</span>
+      </p>
+      <p hidden>
+        <strong>429 Rate limited</strong>
+        <span>The answer says how many seconds to wait before trying again.</span>
+      </p>
+      <p hidden>
+        <strong>400 Validation failed</strong>
+        <span>The caller learns what is wrong, and the service is left alone.</span>
+      </p>
+      <p hidden>
+        <strong>504 Gateway timeout</strong>
+        <span>Requests that only read are tried up to two more times before giving up.</span>
+      </p>
+    </div>
+  </Section>
+  <Section title="What I built" slant="up">
+    <article class="job">
+      <div>
+        <h3>One login for everyone</h3>
+      </div>
+      <div>
+        <p class="what">
+          Patients, doctors, staff and administrators all sign in through the same service, and each account
+          has exactly one role.
+        </p>
+        <p class="part">
+          Passwords stay inside Keycloak, a dedicated login system, so our code never sees them. More than 400
+          automated tests cover the service.
+        </p>
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>One account, two systems</h3>
+        <p class="what">
+          When an administrator creates an account, it has to exist in Keycloak and in our own database.
+        </p>
+        <p class="part">
+          If a later step fails, the Keycloak account is deleted again, so nobody is left with half an
+          account. Each time the service starts, it also compares the two and repairs what differs.
+        </p>
+      </div>
+      <div class="pic">
+        <ClinilinkAccountsDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Messages that wait</h3>
+        <p class="what">
+          Other services need to know when an account changes, even if the message broker is down at that
+          moment.
+        </p>
+        <p class="part">
+          So the change and its message are saved together. A separate relay sends the message, tries again
+          when that fails, and sets it aside after five attempts so it can be looked at.
+        </p>
+      </div>
+      <div class="pic">
+        <ClinilinkMessagesDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>The screens</h3>
+      </div>
+      <div>
+        <p class="what">
+          I designed the login and registration pages in Arabic and English, in CliniLink’s own style.
+        </p>
+        <p class="part">
+          I also built the profile window and the pages where administrators create accounts, change roles and
+          assign staff to doctors and facilities.
+        </p>
+      </div>
+    </article>
+  </Section>
+  <Section title="The whole system" slant="down" wine>
+    <div class="job">
+      <div>
+        <p class="what">Seven services, each with its own database, behind one gateway.</p>
+        <p class="part">Red marks the parts I built. My teammates built the six clinic services.</p>
+        <p class="stack">
+          Python, FastAPI, SQLAlchemy, PostgreSQL, RabbitMQ, Keycloak, Next.js, TypeScript, Tailwind CSS,
+          Docker Compose, Prometheus
+        </p>
+        <p class="links">
+          <a href="https://github.com/abdelhaqelamraoui/CliniLink" target="_blank" rel="noopener">
+            Code
+          </a>
+        </p>
+      </div>
+      <div class="pic">
+        <ClinilinkSystemDrawing />
+      </div>
+    </div>
+  </Section>
+</Project>
+
+<script>
+  import '@/scripts/gates';
+</script>

@@ -1,0 +1,49 @@
+.sec {
+  max-width: 1600px;
+  margin: auto;
+  padding: 0 3.4vw 130px;
+  outline: 0;
+}
+.sec h2 {
+  font: 400 clamp(92px, 13vw, 206px)/0.84 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+  padding-top: 0.06em;
+  margin-left: -0.02em;
+  background: linear-gradient(#d9141f 12%, #9d0f17 60%, #4d0a0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sec h3 {
+  font: 400 clamp(44px, 4.4vw, 70px)/0.95 'League Gothic';
+  font-stretch: 88%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+}
+.job {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 42px;
+}
+.job h3 {
+  font-size: clamp(58px, 6.6vw, 106px);
+  line-height: 0.92;
+}
+.when {
+  color: var(--mut);
+  font-size: 18px;
+  margin-top: 14px;
+}
+.role2 {
+  font-size: clamp(20px, 1.65vw, 25px);
+  margin-top: 18px;
+}
+.job .part {
+  margin-top: 16px;
+}

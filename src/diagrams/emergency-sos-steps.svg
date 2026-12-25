@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 290" role="img" aria-label="The steps of an SOS: press the button, choose the type of emergency, find the position, send the alert and follow the response. If nobody chooses in eight seconds, the alert goes out without a type.">
+<line x1="95" y1="46" x2="95" y2="82" class="m"/>
+<line x1="95" y1="126" x2="95" y2="162" class="m"/>
+<line x1="95" y1="206" x2="95" y2="242" class="m"/>
+<line x1="180" y1="264" x2="280" y2="264" class="m"/>
+<line x1="180" y1="104" x2="365" y2="104" class="d"/>
+<line x1="365" y1="104" x2="365" y2="150" class="d"/>
+<line x1="280" y1="172" x2="230" y2="172" class="d"/>
+<line x1="230" y1="172" x2="230" y2="184" class="d"/>
+<line x1="230" y1="184" x2="180" y2="184" class="d"/>
+<rect class="m" x="10" y="2" width="170" height="44"/>
+<text class="m" x="95.0" y="29.5">Press SOS</text>
+<rect class="m" x="10" y="82" width="170" height="44"/>
+<text class="m" x="95.0" y="109.5">Choose the type</text>
+<rect class="m" x="10" y="162" width="170" height="44"/>
+<text class="m" x="95.0" y="189.5">Find the position</text>
+<rect class="m" x="10" y="242" width="170" height="44"/>
+<text class="m" x="95.0" y="269.5">Send the alert</text>
+<rect class="m" x="280" y="242" width="170" height="44"/>
+<text class="m" x="365.0" y="269.5">Follow it live</text>
+<rect class="m" x="280" y="150" width="170" height="44"/>
+<text class="m" x="365.0" y="177.5">Type unknown</text>
+<text x="230" y="92" style="text-anchor:start">After 8 seconds</text>
+</svg>

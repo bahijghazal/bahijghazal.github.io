@@ -1,0 +1,186 @@
+---
+import Project from '@/layouts/Project.astro';
+import Section from '@/components/Section.astro';
+import FleetVehicleLifeDrawing from '@/diagrams/fleet-vehicle-life.svg';
+import FleetTripCompletedDrawing from '@/diagrams/fleet-trip-completed.svg';
+import FleetSystemDrawing from '@/diagrams/fleet-system.svg';
+---
+
+<Project
+  name="Fleet Management Platform"
+  description="A platform that keeps track of vehicles, drivers and trips, with live GPS positions."
+  wide={['FLEET MANAGEMENT', 'PLATFORM']}
+  tall={['FLEET', 'MANAGEMENT', 'PLATFORM']}
+  next={{ name: 'Lebanon Emergency App', href: '/projects/emergency/' }}
+>
+  <Fragment slot="intro">
+    <div class="intro">
+      <p class="lead">A platform that keeps track of vehicles, drivers and trips, with live GPS positions.</p>
+      <div>
+        <p>
+          I designed and built all of it: two services, their databases and the events that keep them in step.
+        </p>
+        <p class="part">My capstone project at Inmind Academy, March 2026.</p>
+        <p class="links">
+          <a href="https://github.com/bahijghazal/FleetManagementPlatform" target="_blank" rel="noopener">
+            Code
+          </a>
+        </p>
+      </div>
+    </div>
+    <div class="why">
+      <p>
+        A vehicle in for repair should never be sent on a trip. A driver who is already on the road should not
+        be given another one.
+      </p>
+      <p>
+        So I put rules like these at the centre of the code, and built the databases and the messages around
+        them.
+      </p>
+    </div>
+  </Fragment>
+
+  <Section title="The price of a trip" slant="down" wine>
+    <p class="lede">
+      Three rules run one after the other: a rate for each kilometre, a minimum fare, then 25% more in peak
+      hours. Change the trip and watch the price.
+    </p>
+    <div class="fare">
+      <div class="groups veh" role="group" aria-label="Vehicle type">
+        <button type="button" aria-pressed="true">
+          Sedan
+        </button>
+        <button type="button" aria-pressed="false">
+          SUV
+        </button>
+        <button type="button" aria-pressed="false">
+          Truck
+        </button>
+        <button type="button" aria-pressed="false">
+          Van
+        </button>
+      </div>
+      <div class="groups peak" role="group" aria-label="Time of day">
+        <button type="button" aria-pressed="true">
+          Normal hours
+        </button>
+        <button type="button" aria-pressed="false">
+          Peak hours
+        </button>
+      </div>
+      <label class="km" for="km">
+        <span>Distance</span>
+        <output id="kmo" for="km">
+          18 km
+        </output>
+        <input id="km" type="range" min="1" max="60" value="18" />
+      </label>
+      <div class="bill" aria-hidden="true">
+        <i style="transform:scaleX(.144)"></i>
+        <i style="transform:scaleX(0)"></i>
+        <i style="transform:scaleX(0)"></i>
+      </div>
+      <dl class="sum">
+        <div>
+          <dt>Distance</dt>
+          <dd>$21.60</dd>
+          <dd class="how">18 km at $1.20</dd>
+        </div>
+        <div>
+          <dt>Minimum fare</dt>
+          <dd>+ $0.00</dd>
+          <dd class="how">Already above $5.00</dd>
+        </div>
+        <div>
+          <dt>Peak hours</dt>
+          <dd>+ $0.00</dd>
+          <dd class="how">Not in peak hours</dd>
+        </div>
+        <div class="tot">
+          <dt>Total</dt>
+          <dd aria-live="polite">$21.60</dd>
+          <dd class="how">Sedan</dd>
+        </div>
+      </dl>
+    </div>
+  </Section>
+  <Section title="What I built" slant="up">
+    <article class="job">
+      <div>
+        <h3>A vehicle’s life</h3>
+        <p class="what">Each vehicle moves through four states, and only along the lines in this drawing.</p>
+        <p class="part">
+          Skip a step and the change is refused. A vehicle that still has a driver cannot be decommissioned.
+        </p>
+      </div>
+      <div class="pic">
+        <FleetVehicleLifeDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Two services in step</h3>
+        <p class="what">The fleet side and the trip side never touch each other’s database.</p>
+        <p class="part">
+          When a trip ends, the trip service announces it. The fleet service hears it, adds the distance to
+          the vehicle and makes the driver available again.
+        </p>
+      </div>
+      <div class="pic">
+        <FleetTripCompletedDrawing />
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Live positions</h3>
+      </div>
+      <div>
+        <p class="what">
+          Each GPS point is saved, then sent straight to everyone who is following that trip.
+        </p>
+        <p class="part">At the end of the trip, the same points give the distance, which gives the price.</p>
+      </div>
+    </article>
+    <article class="job">
+      <div>
+        <h3>Who may do what</h3>
+      </div>
+      <div>
+        <p class="what">
+          Administrators, fleet managers, dispatchers and drivers each have their own permissions.
+        </p>
+        <p class="part">
+          Keycloak handles the sign-in, and both services check the role on every request. 64 unit tests cover
+          the states, the trips and the prices.
+        </p>
+      </div>
+    </article>
+  </Section>
+  <Section title="The whole system" slant="down" wine>
+    <div class="job">
+      <div>
+        <p class="what">Two services, each with its own database.</p>
+        <p class="part">
+          Red marks what I wrote. The outlined boxes are the tools it runs on. Docker Compose starts
+          everything together.
+        </p>
+        <p class="stack">
+          C#, ASP.NET Core, Entity Framework Core, PostgreSQL, RabbitMQ, SignalR, Keycloak, Docker Compose,
+          Swagger
+        </p>
+        <p class="links">
+          <a href="https://github.com/bahijghazal/FleetManagementPlatform" target="_blank" rel="noopener">
+            Code
+          </a>
+        </p>
+      </div>
+      <div class="pic">
+        <FleetSystemDrawing />
+      </div>
+    </div>
+  </Section>
+</Project>
+
+<script>
+  import '@/scripts/trip-price';
+</script>

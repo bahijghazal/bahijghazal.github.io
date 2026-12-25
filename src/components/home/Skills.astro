@@ -1,0 +1,40 @@
+---
+import Section from '@/components/Section.astro';
+import { skills } from '@/data/skills';
+---
+
+<Section id="skills" title="Skills" slant="down" class="skills">
+  <div class="groups" role="group" aria-label="Light up a group of skills">
+    {skills.map((group, g) => (
+      <button type="button" aria-pressed="false" data-g={g}>
+        <span class="lg">{group.name}</span>
+        <span class="sm">{group.short}</span>
+      </button>
+    ))}
+  </div>
+  {/* The wall is for the eye. Screen readers get the same skills as a list, by group. */}
+  <p class="wall" aria-hidden="true">
+    {skills.flatMap((group, g) =>
+      group.items.map((item, i) => (
+        <>
+          <span class="w" data-g={g} style={`--i:${i}`}>
+            {item}
+          </span>{' '}
+        </>
+      )),
+    )}
+  </p>
+  <dl class="sr">
+    {skills.map((group) => (
+      <div>
+        <dt>{group.name}</dt>
+        <dd>{group.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="speak">I speak Arabic and English, and I’m a beginner in French.</p>
+</Section>
+
+<script>
+  import '@/scripts/skills';
+</script>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw" viewBox="0 0 460 300" role="img" aria-label="A requirement is linked to a system function, then to a logical component, then to a physical component.">
+<line x1="230" y1="46" x2="230" y2="84" class="m"/>
+<line x1="230" y1="128" x2="230" y2="166" class="m"/>
+<line x1="230" y1="210" x2="230" y2="248" class="m"/>
+<rect class="m" x="125" y="2" width="210" height="44"/>
+<text class="m" x="230.0" y="29.5">29 requirements</text>
+<rect class="m" x="125" y="84" width="210" height="44"/>
+<text class="m" x="230.0" y="111.5">System functions</text>
+<rect class="m" x="125" y="166" width="210" height="44"/>
+<text class="m" x="230.0" y="193.5">Logical components</text>
+<rect class="m" x="125" y="248" width="210" height="44"/>
+<text class="m" x="230.0" y="275.5">Physical components</text>
+</svg>
